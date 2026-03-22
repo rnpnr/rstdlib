@@ -6,4 +6,4 @@ cat \
 	rstd_intrinsics.h \
 	rstd_core.h \
 	rstd_platform.h \
->> rstdlib.h
+>| rstdlib.h

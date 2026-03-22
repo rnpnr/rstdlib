@@ -67,6 +67,17 @@ ctz_u32(u32 a)
 }
 
 function force_inline u64
+clz_u64(u64 a)
+{
+	u64 result = 64, index;
+	if (a) {
+		_BitScanReverse64(&index, a);
+		result = index;
+	}
+	return result;
+}
+
+function force_inline u64
 ctz_u64(u64 a)
 {
 	u64 result = 64, index;
@@ -92,6 +103,14 @@ ctz_u32(u32 a)
 {
 	u32 result = 32;
 	if (a) result = (u32)__builtin_ctz(a);
+	return result;
+}
+
+function force_inline u64
+clz_u64(u64 a)
+{
+	u64 result = 64;
+	if (a) result = (u64)__builtin_clzll(a);
 	return result;
 }
 
@@ -126,6 +145,36 @@ round_up_to(s64 value, s64 multiple)
 	s64 result = value;
 	if (value % multiple != 0)
 		result += multiple - value % multiple;
+	return result;
+}
+
+// NOTE: from Hacker's Delight
+function force_inline u64
+round_down_power_of_two(u64 a)
+{
+	u64 result = 0x8000000000000000ULL >> clz_u64(a);
+	return result;
+}
+
+function force_inline u64
+round_up_power_of_two(u64 a)
+{
+	u64 result = 0x8000000000000000ULL >> (clz_u64(a - 1) - 1);
+	return result;
+}
+
+
+//////////////////////////
+// NOTE: String Functions
+
+function str8
+str8_from_c_str(char *s)
+{
+	str8 result = {.data = (u8 *)s};
+	if (s) {
+		while (*s) s++;
+		result.length = (u8 *)s - result.data;
+	}
 	return result;
 }
 
