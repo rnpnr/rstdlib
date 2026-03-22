@@ -96,7 +96,6 @@ syscall4(LinuxSyscall n, s64 a1, s64 a2, s64 a3, s64 a4)
 	return result;
 }
 
-
 function force_inline u64
 syscall5(LinuxSyscall n, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5)
 {
@@ -253,7 +252,7 @@ sys_open_file_at(str8 path, FileHandle directory, FileOpenFlags flags)
 	char cpath[MaxPathLength];
 
 	u64  path_length = Min(path.length, countof(cpath) - 1);
-	memory_copy(cpath, path.str, path_length);
+	memory_copy(cpath, path.data, path_length);
 	cpath[path_length] = 0;
 
 	s32 linux_flags = 0;
